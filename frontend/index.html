@@ -117,7 +117,7 @@
         document.getElementById('db-status').innerHTML = `
           <div style="background:rgba(232,64,64,0.1);border:1px solid var(--accent-red);border-radius:var(--radius-md);
             padding:14px 18px;color:var(--accent-red);font-size:14px">
-            ❌ <strong>Database connection failed.</strong> Make sure XAMPP is running and
+            ❌ <strong>Database connection failed.</strong> Make sure your local MySQL service is running, credentials in <code>.env</code> are correct, and
             the <code>gym_management</code> database exists in MySQL.
             <br><small style="opacity:0.7;margin-top:4px;display:block">${res.error || ''}</small>
           </div>`;

@@ -133,7 +133,7 @@
       const res = await apiGet('products');
       if (!res.success) {
         document.getElementById('products-tbody').innerHTML =
-          `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--accent-red)">❌ Failed to load. Is XAMPP running?</td></tr>`;
+          `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--accent-red)">❌ Failed to load. Is the localhost server running?</td></tr>`;
         return;
       }
       allProducts = res.data;

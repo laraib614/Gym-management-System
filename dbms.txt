@@ -1,3 +1,0 @@
-http://localhost:8080/Gym-management-System/frontend/landing.html
-MySQL -u root -p 3307
-root pass - afreendildar3172

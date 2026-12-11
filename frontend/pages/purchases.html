@@ -151,7 +151,7 @@
       const res = await apiGet('purchases');
       if (!res.success) {
         document.getElementById('purchases-tbody').innerHTML =
-          `<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--accent-red)">❌ Failed to load. Is XAMPP running?</td></tr>`;
+          `<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--accent-red)">❌ Failed to load. Is the localhost server running?</td></tr>`;
         return;
       }
 

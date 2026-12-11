@@ -1,27 +1,29 @@
 /* ============================================================
    GYM MANAGEMENT SYSTEM — app.js
-   All data now comes from PHP API → MySQL (gym_management DB)
+   All data comes from Java JDBC API → MySQL (gym_management DB)
    ============================================================ */
 
 /* ── API Base URL ──────────────────────────────────────────
-   Place your entire project folder inside:
-       C:/xampp/htdocs/Gym-management-System/
-   Then the API will be at:
-       http://localhost/Gym-management-System/frontend/api/
+   Automatically resolves relative to frontend/js/app.js so it
+   works directly on localhost (any port) without XAMPP htdocs.
    ─────────────────────────────────────────────────────────── */
-const API_BASE = 'http://localhost:8080/Gym-management-System/frontend/api';
+const API_BASE = new URL('../api', document.currentScript.src).href.replace(/\/$/, '');
 
 /* ── Generic API caller ─────────────────────────────────── */
 async function api(method, endpoint, body = null) {
-    const options = { method, headers: { 'Content-Type': 'application/json' } };
+    const options = {
+        method,
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' }
+    };
     if (body) options.body = JSON.stringify(body);
     try {
-        const res  = await fetch(`${API_BASE}/${endpoint}.php`, options);
+        const res  = await fetch(`${API_BASE}/${endpoint}`, options);
         const data = await res.json();
         return data;
     } catch (err) {
         console.error(`API error [${method} ${endpoint}]:`, err);
-        showToast('Cannot reach the server. Is XAMPP running?', 'error');
+        showToast('Cannot reach the server. Is the localhost server running?', 'error');
         return { success: false, error: err.message };
     }
 }
